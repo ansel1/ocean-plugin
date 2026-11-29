@@ -2,6 +2,8 @@
 
 Dark and light themes based on the [Ocean Programming Language](https://ocean-lang.dev) Helix themes from [`ocean-foundation/ocean-c`](https://github.com/ocean-foundation/ocean-c/tree/main/editors/helix/themes), converted for Zed, Rex (Ghostty), T3 Code, TextMate (`.tmTheme`), VS Code, JetBrains IDEs, OpenCode, Claude Code, Claude Desktop, and Pi.
 
+This repo is based off of Russ Egan's work in [ansel1/ocean-lang-theme](https://github.com/ansel1/ocean-lang-theme)
+
 ## Included Themes
 
 | App | Files | Installation |
