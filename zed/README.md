@@ -2,7 +2,7 @@
 
 Full [Zed](https://zed.dev) and [Gram](https://gram-editor.com) extension for the [Ocean Programming Language](https://ocean-lang.dev), providing:
 
-- **Tree-sitter grammar** for `.oc` files (highlighting, bracket matching, auto-indentation) from [`ocean-foundation/ocean-c`](https://github.com/ocean-foundation/ocean-c/tree/main/editors/helix/grammar)
+- **Tree-sitter grammar** for `.oc` files (highlighting, bracket matching, auto-indentation) from [`ocean-foundation/tree-sitter-ocean`](https://github.com/ocean-foundation/tree-sitter-ocean)
 - **Language server support** via `ocean check --lsp`
 - **Themes**: Ocean Dark, Ocean Abyss, and Ocean Light (`themes/ocean.json`)
 

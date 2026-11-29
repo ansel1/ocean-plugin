@@ -1,0 +1,5 @@
+<idea-plugin>
+  <extensions defaultExtensionNs="com.intellij">
+    <platform.lsp.serverSupportProvider implementation="dev.oceanlang.plugin.OceanLspServerSupportProvider" />
+  </extensions>
+</idea-plugin>

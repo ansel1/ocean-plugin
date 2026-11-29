@@ -1,0 +1,20 @@
+[language-server.ocean-lsp]
+command = "ocean"
+args = ["check", "--lsp"]
+# For a compiler in a development checkout, explicitly locate its standard library:
+# environment = { OCEAN_SRC = "/absolute/path/to/ocean-src" }
+
+[[language]]
+name = "ocean"
+scope = "source.ocean"
+file-types = ["oc"]
+roots = ["ocean.mod", ".git"]
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+language-servers = ["ocean-lsp"]
+grammar = "ocean"
+indent = { tab-width = 4, unit = "    " }
+
+[[grammar]]
+name = "ocean"
+source = { git = "https://github.com/ocean-foundation/tree-sitter-ocean", rev = "360faea9d8c46b10ed9da0a473f4907f2e706883" }

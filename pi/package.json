@@ -1,0 +1,19 @@
+{
+  "name": "pi-ocean",
+  "version": "0.1.0",
+  "description": "Ocean Programming Language package for Pi: themes, Ocean LSP (ocean check --lsp) extension, and Ocean syntax highlighting grammar.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "ocean"
+  ],
+  "pi": {
+    "themes": [
+      "./themes"
+    ],
+    "extensions": [
+      "./extensions/ocean.js"
+    ]
+  }
+}

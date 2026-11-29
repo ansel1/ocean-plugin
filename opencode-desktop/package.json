@@ -1,8 +1,11 @@
 {
   "name": "opencode-ocean-theme",
-  "version": "0.1.0",
-  "description": "Ocean Lang dark and light theme for OpenCode Desktop",
+  "version": "0.2.0",
+  "description": "Ocean Programming Language plugin for OpenCode Desktop: GUI themes, Ocean LSP (ocean check --lsp), and grammar.",
+  "type": "module",
+  "main": "./index.js",
   "exports": {
+    ".": "./index.js",
     "./gui-experimental": "./gui.cjs"
   }
 }

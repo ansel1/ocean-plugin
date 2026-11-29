@@ -1,10 +1,14 @@
 # Ocean Lang Theme for Claude Desktop
 
-A Claude Code mod plugin that applies the full **Ocean Dark**, **Ocean Abyss** (high-contrast dark), and **Ocean Light** UI surface palettes (`colors` via `makeColors`), animated SVG backdrops, frosted-glass tints, and color schemes in the Claude Desktop app's **Code** tab.
+A Claude Code / Claude Desktop plugin that provides:
+
+- **Full UI surface palettes**, frosted-glass tints, animated SVG backdrops, and color schemes (**Ocean Dark**, **Ocean Abyss**, and **Ocean Light**) via `makeColors` in Claude Desktop's **Code** tab
+- **Ocean LSP integration** (`ocean check --lsp`) for `.oc` files via `.lsp.json`
+- **TextMate grammar** (`syntaxes/ocean.tmLanguage.json`)
 
 ## Installation
 
-Add this directory to `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`:
+Add this directory to `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json` (or load with `claude --plugin-dir /path/to/ocean-lang-theme/claude-desktop`):
 
 ```json
 {
@@ -14,7 +18,7 @@ Add this directory to `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`:
 }
 ```
 
-Then start a new local session in Claude Desktop's **Code** tab (requires Claude Code v2.1.324+ and OS transparency enabled for backdrops).
+Then start a new local session in Claude Desktop's **Code** tab (requires Claude Code v2.1.324+ and OS transparency enabled for backdrops; ensure `ocean` is on `PATH` for LSP).
 
 ## Usage
 

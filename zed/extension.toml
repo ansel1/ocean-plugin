@@ -11,6 +11,5 @@ name = "Ocean LSP"
 languages = ["Ocean"]
 
 [grammars.ocean]
-repository = "https://github.com/ocean-foundation/ocean-c"
-rev = "3ada4debdba59915150919b4108833ef07f48947"
-path = "editors/helix/grammar"
+repository = "https://github.com/ocean-foundation/tree-sitter-ocean"
+rev = "360faea9d8c46b10ed9da0a473f4907f2e706883"

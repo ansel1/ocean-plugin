@@ -1,23 +1,26 @@
-# Ocean Lang Theme
+# Ocean Lang Theme & Plugins
 
-Dark and light themes based on the [Ocean Programming Language](https://ocean-lang.dev) Helix themes from [`ocean-foundation/ocean-c`](https://github.com/ocean-foundation/ocean-c/tree/main/editors/helix/themes), converted for Zed, Rex (Ghostty), T3 Code, TextMate (`.tmTheme`), VS Code, JetBrains IDEs, OpenCode, Claude Code, Claude Desktop, and Pi.
+Themes, syntax grammars, and Ocean LSP (`ocean check --lsp`) plugins/extensions for the [Ocean Programming Language](https://ocean-lang.dev), originally based on the Helix themes in [`ocean-foundation/ocean-c`](https://github.com/ocean-foundation/ocean-c/tree/main/editors/helix/themes) and Russ Egan's work in [ansel1/ocean-lang-theme](https://github.com/ansel1/ocean-lang-theme).
 
-This repo is based off of Russ Egan's work in [ansel1/ocean-lang-theme](https://github.com/ansel1/ocean-lang-theme)
+## Full Plugins & Extensions (Themes + Ocean Grammar + `ocean check --lsp`)
 
-## Included Themes
+| App | Directory | What's Included & Installation |
+| --- | --- | --- |
+| **VS Code / Antigravity** | [`vscode/`](vscode/README.md) | TextMate grammars (`.oc` & `ocean.mod`), `ocean check --lsp` client (`dist/extension.js`), and **Ocean Dark**, **Ocean Abyss**, and **Ocean Light** themes. Symlink `vscode/` into `~/.vscode/extensions/` (or `~/.antigravity/extensions/`). |
+| **Zed / Gram** | [`zed/`](zed/README.md) | Tree-sitter grammar (`ocean-foundation/tree-sitter-ocean`), `ocean check --lsp` extension (`src/lib.rs`), and themes (`zed/themes/ocean.json`). Install via **Install Dev Extension** and select `zed/`. |
+| **JetBrains IDEs** (GoLand, IDEA, etc.) | [`jetbrains/`](jetbrains/README.md) | Native Ocean lexer/syntax highlighter, brace matcher, commenter, `ocean check --lsp` support (native LSP + LSP4IJ), and **Ocean Dark / Abyss / Light** themes. Run `./jetbrains/build.sh` (JDK 21 + Gradle) or `./jetbrains/build.sh --theme-only` for a pure theme JAR. |
+| **Helix** | [`helix/`](helix/README.md) | Highlight/indent queries (`helix/queries/ocean/`), `languages.toml` (`ocean check --lsp` + `ocean-foundation/tree-sitter-ocean`), and themes (`helix/themes/`). Run `./helix/install.sh --configure && hx --grammar fetch && hx --grammar build`. |
+| **TextMate / Sublime Text / `bat`** | [`textmate/`](textmate/README.md) | `Ocean.tmbundle` (syntax, `.tmTheme` themes, comment/indent preferences), standalone `Ocean.tmLanguage` (for `bat` / `git-delta`), `LSP.sublime-settings` (`ocean check --lsp`), and Codex CLI `.tmTheme` files. |
+| **Claude Code** | [`claude-code/`](claude-code/README.md) | Plugin manifest (`.claude-plugin/plugin.json`), `.lsp.json` (`ocean check --lsp`), TextMate grammar (`syntaxes/ocean.tmLanguage.json`), and themes (`themes/*.json`). Load with `claude --plugin-dir ./claude-code`; copy `themes/*.json` to `~/.claude/themes/`. |
+| **Claude Desktop** | [`claude-desktop/`](claude-desktop/README.md) | UI surface palettes + animated SVG backdrops (`/ocean-theme dark\|abyss\|light\|auto\|off`), `.lsp.json` (`ocean check --lsp`), and grammar (`syntaxes/ocean.tmLanguage.json`). Add to `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`. |
+| **OpenCode** | [`opencode/`](opencode/README.md) | OpenCode plugin (`index.js` registering `ocean check --lsp` for `.oc`), `opencode.json`, themes (`themes/ocean.json`, `themes/ocean-abyss.json`), and grammar (`syntaxes/ocean.tmLanguage.json`). |
+| **OpenCode Desktop** | [`opencode-desktop/`](opencode-desktop/README.md) | Desktop GUI theme plugin (`gui.cjs` registering `ocean` and `ocean-abyss`), OpenCode plugin (`index.js` registering `ocean check --lsp`), and grammar (`syntaxes/ocean.tmLanguage.json`). |
+| **Pi** | [`pi/`](pi/README.md) | Pi package (`package.json`) with themes (`themes/`), `ocean_lsp` tool + `/ocean-lsp` command (`extensions/ocean.js` running `ocean check --lsp`), `highlight.js` grammar (`lib/ocean-hljs.js`), and TextMate grammar (`syntaxes/ocean.tmLanguage.json`). Install via `pi install ./pi`. |
+
+## Themes Only (Apps Without an Editor/LSP Plugin System)
 
 | App | Files | Installation |
 | --- | --- | --- |
-| **Helix** | `helix/ocean-dark.toml`, `helix/ocean-abyss.toml`, `helix/ocean-light.toml` | Copy to `~/.config/helix/themes/` and select with `:theme ocean-dark`, `:theme ocean-abyss`, or `:theme ocean-light`. |
-| **Zed / Gram** | `zed/` | Full extension with Ocean Tree-sitter grammar, LSP (`ocean check --lsp`), and themes (`zed/themes/ocean.json`). Install via **Install Dev Extension** and select `zed/` (see [`zed/README.md`](zed/README.md)), or copy `zed/themes/ocean.json` to `~/.config/zed/themes/` (or `~/.config/gram/themes/`) for themes only. |
-| **Rex** (Ghostty format) | `rex/Ocean Dark`, `rex/Ocean Abyss`, `rex/Ocean Light` | In Rex, open **Settings → Themes → Import Theme File** and choose any file (or copy to `~/.config/ghostty/themes/` for Ghostty). `Ocean Abyss` is a high-contrast dark variant tuned for bright lighting. |
-| **T3 Code** | `t3code/ocean-lang.json`, `t3code/ocean-abyss.json` | Copy to `~/.t3/userdata/themes/` (both support dark and light modes; `ocean-lang.json` avoids colliding with T3 Code's built-in `ocean` theme, and `ocean-abyss.json` provides the high-contrast dark variant). |
-| **TextMate** (`.tmTheme`) | `textmate/ocean-dark.tmTheme`, `textmate/ocean-abyss.tmTheme`, `textmate/ocean-light.tmTheme` | Standard TextMate XML theme format used by **Codex CLI**, **`bat`**, **`git-delta`**, **Sublime Text**, **TextMate**, and other `syntect`-based tools.<br>• **Codex CLI:** Copy/symlink to `~/.codex/themes/` and set `theme = "ocean-dark"` (or `"ocean-abyss"` / `"ocean-light"`) under `[tui]` in `~/.codex/config.toml` (or pick via `/theme`).<br>• **`bat` / `git-delta`:** Copy to `$(bat --config-dir)/themes/`, run `bat cache --build`, and use `--theme=ocean-dark`, `--theme=ocean-abyss`, or `--theme=ocean-light`. |
-| **Slack** | `slack/README.md` | Paste the theme string (**Ocean Dark**, **Ocean Abyss**, or **Ocean Light**) into **Preferences → Appearance → Custom theme → Import**. |
-| **VS Code** | `vscode/` | Package/install as a `.vsix` or copy `vscode/` into VS Code extensions (also works in Antigravity IDE), then select **Ocean Dark**, **Ocean Abyss**, or **Ocean Light** (`⌘K ⌘T`). |
-| **JetBrains IDEs** (GoLand, IDEA, etc.) | `jetbrains/` | Run `./jetbrains/build.sh` to build `ocean-lang-theme.jar`, then **Settings → Plugins → ⚙️ → Install Plugin from Disk...** and pick **Ocean Dark**, **Ocean Abyss**, or **Ocean Light** in **Appearance → Theme**. |
-| **OpenCode** | `opencode/ocean.json`, `opencode/ocean-abyss.json` | Copy to `~/.config/opencode/themes/` and select `ocean` or `ocean-abyss` in OpenCode settings or `~/.config/opencode/cli.json`. |
-| **OpenCode Desktop** | `opencode-desktop/ocean.json`, `opencode-desktop/ocean-abyss.json` | Uses the `DesktopTheme` (`https://opencode.ai/desktop-theme.json`) schema; load via the OpenCode Desktop GUI plugin (`gui.cjs`, registers both `ocean` and `ocean-abyss`). |
-| **Claude Code** (CLI) | `claude-code/ocean-dark.json`, `claude-code/ocean-abyss.json`, `claude-code/ocean-light.json` | Copy/symlink to `~/.claude/themes/` and select **Ocean Dark**, **Ocean Abyss**, or **Ocean Light** via `/theme` (or set `"theme": "custom:ocean-abyss"` in `~/.claude/settings.json`). |
-| **Claude Desktop** (Code tab) | `claude-desktop/` | Claude Code mod plugin (full UI surface colors + animated SVG backdrops). Add its absolute path to `CLAUDE_CODE_PLUGIN_DIRS` under `env` in `~/.claude/settings.json`, then switch variants with `/ocean-theme dark\|abyss\|light\|auto\|off`. |
-| **Pi** | `pi/ocean-dark.json`, `pi/ocean-abyss.json`, `pi/ocean-light.json` | Copy/symlink to `~/.pi/agent/themes/` and select `ocean-dark`, `ocean-abyss`, or `ocean-light` via `/theme` (or set `"theme": "ocean-light/ocean-abyss"` in `~/.pi/agent/settings.json` for automatic light/dark switching). |
+| **Rex** (Ghostty format) | `rex/Ocean Dark`, `rex/Ocean Abyss`, `rex/Ocean Light` | Terminal emulator/multiplexer (theme-only; no language/LSP plugin API). In Rex, open **Settings → Themes → Import Theme File** (or copy to `~/.config/ghostty/themes/` for Ghostty). |
+| **T3 Code** | `t3code/ocean-lang.json`, `t3code/ocean-abyss.json` | Agent GUI control plane (theme-only; no custom grammar/LSP plugin API). Copy to `~/.t3/userdata/themes/`. |
+| **Slack** | [`slack/README.md`](slack/README.md) | Chat app (theme-only). Paste the theme string into **Preferences → Appearance → Custom theme → Import**. |

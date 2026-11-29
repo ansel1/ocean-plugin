@@ -614,5 +614,19 @@
         <option name="FOREGROUND" value="9fe0ec" />
       </value>
     </option>
+
+    <!-- Ocean -->
+    <option name="OCEAN_KEYWORD" baseAttributes="DEFAULT_KEYWORD" />
+    <option name="OCEAN_BUILTIN_TYPE" baseAttributes="GO_BUILTIN_TYPE_REFERENCE" />
+    <option name="OCEAN_BUILTIN_CONSTANT" baseAttributes="GO_BUILTIN_CONSTANT" />
+    <option name="OCEAN_BUILTIN_FUNCTION" baseAttributes="GO_BUILTIN_FUNCTION_CALL" />
+    <option name="OCEAN_TYPE" baseAttributes="DEFAULT_CLASS_NAME" />
+    <option name="OCEAN_TYPE_PARAMETER" baseAttributes="TYPE_PARAMETER_NAME_ATTRIBUTES" />
+    <option name="OCEAN_FUNCTION_DECLARATION" baseAttributes="DEFAULT_FUNCTION_DECLARATION" />
+    <option name="OCEAN_FUNCTION_CALL" baseAttributes="DEFAULT_FUNCTION_CALL" />
+    <option name="OCEAN_NAMESPACE" baseAttributes="GO_PACKAGE" />
+    <option name="OCEAN_MEMBER" baseAttributes="DEFAULT_INSTANCE_FIELD" />
+    <option name="OCEAN_ENUM_VARIANT" baseAttributes="DEFAULT_CONSTANT" />
+    <option name="OCEAN_LABEL" baseAttributes="DEFAULT_LABEL" />
   </attributes>
 </scheme>

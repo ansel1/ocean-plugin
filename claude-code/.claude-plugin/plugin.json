@@ -1,0 +1,10 @@
+{
+  "name": "ocean",
+  "version": "0.1.0",
+  "description": "Ocean Programming Language plugin for Claude Code with Ocean LSP (ocean check --lsp), themes, and grammar.",
+  "author": {
+    "name": "Ocean Lang Theme"
+  },
+  "license": "MIT",
+  "lspServers": "./.lsp.json"
+}

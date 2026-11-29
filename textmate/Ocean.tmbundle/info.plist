@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>contactEmailRot13</key>
+	<string></string>
+	<key>contactName</key>
+	<string>Ocean Contributors</string>
+	<key>description</key>
+	<string>Ocean Programming Language syntax highlighting, themes, and editor preferences for TextMate and Sublime Text.</string>
+	<key>name</key>
+	<string>Ocean</string>
+	<key>uuid</key>
+	<string>8D9A2F7E-1B44-4E8A-9C3D-5F1A7E2B9D01</string>
+</dict>
+</plist>

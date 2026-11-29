@@ -1,0 +1,450 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Ocean",
+  "scopeName": "source.ocean",
+  "fileTypes": ["oc"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#asm-block" },
+    { "include": "#declarations" },
+    { "include": "#labels" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#types-and-builtins" },
+    { "include": "#member-and-calls" },
+    { "include": "#type-names" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.ocean",
+          "match": "(//).*$",
+          "captures": {
+            "1": { "name": "punctuation.definition.comment.ocean" }
+          }
+        },
+        { "include": "#block-comment" }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.ocean",
+      "begin": "/\\*",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.comment.begin.ocean" }
+      },
+      "end": "\\*/",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.comment.end.ocean" }
+      },
+      "patterns": [
+        { "include": "#block-comment" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ocean",
+          "begin": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.ocean" }
+          },
+          "end": "\"",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.ocean" }
+          },
+          "patterns": [
+            { "include": "#string-escape" },
+            { "include": "#string-placeholder" }
+          ]
+        },
+        {
+          "name": "string.quoted.raw.ocean",
+          "begin": "`",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.ocean" }
+          },
+          "end": "`",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.ocean" }
+          }
+        },
+        {
+          "name": "constant.character.ocean",
+          "begin": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.ocean" }
+          },
+          "end": "'|$",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.ocean" }
+          },
+          "patterns": [
+            { "include": "#string-escape" }
+          ]
+        }
+      ]
+    },
+    "string-escape": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.ocean",
+          "match": "\\\\(?:[abefnrtv\\\\'\"?]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[0-7]{1,3}|\\r?\\n)"
+        },
+        {
+          "name": "invalid.illegal.unknown-escape.ocean",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "string-placeholder": {
+      "name": "punctuation.section.embedded.ocean",
+      "match": "\\{\\}"
+    },
+    "asm-block": {
+      "begin": "\\b(asm)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s*(/)\\s*([A-Za-z_][A-Za-z0-9_]*))?\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "keyword.other.asm.ocean" },
+        "2": { "name": "entity.name.namespace.ocean" },
+        "3": { "name": "keyword.operator.ocean" },
+        "4": { "name": "entity.name.namespace.ocean" },
+        "5": { "name": "punctuation.section.block.begin.ocean" }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.block.end.ocean" }
+      },
+      "contentName": "meta.embedded.block.asm.ocean",
+      "patterns": [
+        { "include": "#asm-inner-brace" },
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#numbers" }
+      ]
+    },
+    "asm-inner-brace": {
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.block.begin.ocean" }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.block.end.ocean" }
+      },
+      "patterns": [
+        { "include": "#asm-inner-brace" },
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#numbers" }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(package)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.package.ocean" },
+            "2": { "name": "entity.name.namespace.ocean" }
+          }
+        },
+        {
+          "begin": "\\b(import)\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.import.ocean" },
+            "2": { "name": "punctuation.section.parens.begin.ocean" }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.parens.end.ocean" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            {
+              "match": "\\b(as)\\s+([A-Za-z_][A-Za-z0-9_]*|\\.)",
+              "captures": {
+                "1": { "name": "keyword.other.as.ocean" },
+                "2": { "name": "entity.name.namespace.ocean" }
+              }
+            },
+            {
+              "match": "([A-Za-z_][A-Za-z0-9_]*|\\.)(?=\\s*\")",
+              "captures": {
+                "1": { "name": "entity.name.namespace.ocean" }
+              }
+            },
+            { "include": "#strings" },
+            { "include": "#punctuation" }
+          ]
+        },
+        {
+          "match": "\\b(import)\\s+(?:([A-Za-z_][A-Za-z0-9_]*)|(\\.))(?=\\s*\")",
+          "captures": {
+            "1": { "name": "keyword.control.import.ocean" },
+            "2": { "name": "entity.name.namespace.ocean" },
+            "3": { "name": "punctuation.accessor.ocean" }
+          }
+        },
+        {
+          "match": "\\b(as)\\s+([A-Za-z_][A-Za-z0-9_]*|\\.)",
+          "captures": {
+            "1": { "name": "keyword.other.as.ocean" },
+            "2": { "name": "entity.name.namespace.ocean" }
+          }
+        },
+        {
+          "match": "\\b(struct)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.struct.ocean" },
+            "2": { "name": "entity.name.struct.ocean" }
+          }
+        },
+        {
+          "match": "\\b(enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.enum.ocean" },
+            "2": { "name": "entity.name.enum.ocean" }
+          }
+        },
+        {
+          "match": "\\b(interface)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.interface.ocean" },
+            "2": { "name": "entity.name.interface.ocean" }
+          }
+        },
+        {
+          "match": "\\b(type)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.type.ocean" },
+            "2": { "name": "entity.name.type.ocean" }
+          }
+        },
+        {
+          "begin": "\\b(func)\\s*(?=\\([^()\\n]*\\)\\s*[A-Za-z_][A-Za-z0-9_]*\\s*[<(])",
+          "beginCaptures": {
+            "1": { "name": "keyword.declaration.function.ocean" }
+          },
+          "end": "(\\))\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*[<(])",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.parens.end.ocean" },
+            "2": { "name": "entity.name.function.ocean" }
+          },
+          "patterns": [
+            { "include": "$self" }
+          ]
+        },
+        {
+          "match": "\\b(func)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*[<(])",
+          "captures": {
+            "1": { "name": "keyword.declaration.function.ocean" },
+            "2": { "name": "entity.name.function.ocean" }
+          }
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "match": "\\b(break|continue|goto)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.ocean" },
+            "2": { "name": "entity.name.label.ocean" }
+          }
+        },
+        {
+          "match": "^\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?=\\s*(?:for\\b|\\{))",
+          "captures": {
+            "1": { "name": "entity.name.label.ocean" },
+            "2": { "name": "punctuation.separator.colon.ocean" }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.ocean",
+          "match": "\\b0[xX][0-9a-fA-F]+(?:\\.[0-9a-fA-F]+)?(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "constant.numeric.binary.ocean",
+          "match": "\\b0[bB][01]+(?:\\.[01]+)?(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "constant.numeric.octal.ocean",
+          "match": "\\b0[oO][0-7]+(?:\\.[0-7]+)?(?![A-Za-z0-9_])"
+        },
+        {
+          "name": "constant.numeric.decimal.ocean",
+          "match": "\\b[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?![A-Za-z0-9_])"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.ocean",
+          "match": "\\bforward(?=\\s+panic\\b)"
+        },
+        {
+          "name": "keyword.control.import.ocean",
+          "match": "\\bimport\\b"
+        },
+        {
+          "name": "keyword.control.ocean",
+          "match": "\\b(?:if|else|for|range|switch|match|case|default|break|continue|fallthrough|goto|return|defer|panic)\\b"
+        },
+        {
+          "name": "keyword.declaration.function.ocean",
+          "match": "\\bfunc\\b"
+        },
+        {
+          "name": "keyword.other.ocean",
+          "match": "\\b(?:package|struct|enum|interface|type|extern|asm|as)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.ocean",
+          "match": "\\b(?:true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.ocean",
+          "match": "\\bnull\\b"
+        }
+      ]
+    },
+    "types-and-builtins": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.ocean",
+          "match": "\\b(?:int|i8|i16|i32|i64|uint|u8|u16|u32|u64|float|f32|f64|bool|string|void|varint|varuint|any|mixed|array|buffer|map)\\b"
+        },
+        {
+          "name": "support.type.ocean",
+          "match": "\\b(?:Result|Optional)\\b"
+        },
+        {
+          "name": "support.function.builtin.ocean",
+          "match": "\\b(?:len|sizeof|zero|make|new|free|delete|recover)(?=\\s*\\()"
+        }
+      ]
+    },
+    "member-and-calls": {
+      "patterns": [
+        {
+          "match": "\\b(extern)\\s*(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "keyword.other.extern.ocean" },
+            "2": { "name": "punctuation.accessor.ocean" },
+            "3": { "name": "variable.function.ocean" }
+          }
+        },
+        {
+          "match": "\\b([A-Z][A-Za-z0-9_]*)\\s*(\\.)\\s*([A-Z][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "entity.name.type.ocean" },
+            "2": { "name": "punctuation.accessor.ocean" },
+            "3": { "name": "variable.other.enummember.ocean" }
+          }
+        },
+        {
+          "match": "\\b(encoding|exec|http|io|json|math|mem|net|os|path|reflect|signal|sort|strconv|strings|sync|term|testing|threads|time|tui|unicode|utf8)(?=\\s*\\.)",
+          "captures": {
+            "1": { "name": "entity.name.namespace.ocean" }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?:<[^;{}()&|=!+\\-/\\n]+>)?\\s*\\()",
+          "captures": {
+            "1": { "name": "punctuation.accessor.ocean" },
+            "2": { "name": "variable.function.ocean" }
+          }
+        },
+        {
+          "match": "(\\.)\\s*([a-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "punctuation.accessor.ocean" },
+            "2": { "name": "variable.other.member.ocean" }
+          }
+        },
+        {
+          "match": "\\b([a-z_][A-Za-z0-9_]*)(?=\\s*(?:<[^;{}()&|=!+\\-/\\n]+>)?\\s*\\()",
+          "captures": {
+            "1": { "name": "variable.function.ocean" }
+          }
+        }
+      ]
+    },
+    "type-names": {
+      "patterns": [
+        {
+          "name": "entity.name.type.parameter.ocean",
+          "match": "\\b[A-Z]\\b"
+        },
+        {
+          "name": "entity.name.type.ocean",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.ocean",
+          "match": "<<=|>>=|\\.\\.\\.|->|=>|:=|==|!=|<=|>=|&&|\\|\\||\\+\\+|--|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|<<|>>|[+\\-*/%^&|~!<>=?]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.ocean",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.ocean",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.ocean",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.separator.colon.ocean",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.section.block.begin.ocean",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.block.end.ocean",
+          "match": "\\}"
+        },
+        {
+          "name": "punctuation.section.parens.begin.ocean",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.ocean",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.section.brackets.begin.ocean",
+          "match": "\\["
+        },
+        {
+          "name": "punctuation.section.brackets.end.ocean",
+          "match": "\\]"
+        }
+      ]
+    }
+  }
+}

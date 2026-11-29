@@ -1,0 +1,9 @@
+{
+  "ocean": {
+    "command": "ocean",
+    "args": ["check", "--lsp"],
+    "extensionToLanguage": {
+      ".oc": "ocean"
+    }
+  }
+}

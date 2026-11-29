@@ -1,9 +1,10 @@
 {
   "name": "ocean-lang-theme",
   "version": "0.1.0",
-  "description": "Ocean Dark and Ocean Light themes for Claude Desktop's Code tab.",
+  "description": "Ocean Dark, Ocean Abyss, and Ocean Light themes, Ocean LSP (ocean check --lsp), and Ocean grammar for Claude Desktop.",
   "author": {
     "name": "Ocean Lang Theme"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "lspServers": "./.lsp.json"
 }

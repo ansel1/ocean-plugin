@@ -1,16 +1,57 @@
 {
   "name": "ocean-lang-theme",
-  "displayName": "Ocean Lang Theme",
-  "description": "Ocean Programming Language dark and light themes for VS Code",
-  "version": "0.1.0",
+  "displayName": "Ocean",
+  "description": "Ocean programming language support (syntax highlighting, ocean check --lsp) and Ocean Dark, Ocean Abyss, and Ocean Light themes for VS Code",
+  "version": "0.2.0",
   "publisher": "ocean-lang-theme",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.80.0"
   },
   "categories": [
+    "Programming Languages",
     "Themes"
   ],
+  "activationEvents": [
+    "onLanguage:ocean"
+  ],
+  "main": "./dist/extension.js",
   "contributes": {
+    "languages": [
+      {
+        "id": "ocean",
+        "aliases": [
+          "Ocean",
+          "ocean"
+        ],
+        "extensions": [
+          ".oc"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ocean-mod",
+        "aliases": [
+          "Ocean Module",
+          "ocean.mod"
+        ],
+        "filenames": [
+          "ocean.mod"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ocean",
+        "scopeName": "source.ocean",
+        "path": "./syntaxes/ocean.tmLanguage.json"
+      },
+      {
+        "language": "ocean-mod",
+        "scopeName": "source.ocean-mod",
+        "path": "./syntaxes/ocean-mod.tmLanguage.json"
+      }
+    ],
     "themes": [
       {
         "label": "Ocean Dark",
@@ -27,6 +68,65 @@
         "uiTheme": "vs",
         "path": "./themes/ocean-light-color-theme.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "ocean.restartLsp",
+        "title": "Ocean: Restart Language Server"
+      }
+    ],
+    "configuration": {
+      "title": "Ocean",
+      "properties": {
+        "ocean.lsp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Ocean language server (ocean check --lsp)."
+        },
+        "ocean.lsp.path": {
+          "type": "string",
+          "default": "ocean",
+          "description": "Path to the ocean compiler executable."
+        },
+        "ocean.lsp.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "check",
+            "--lsp"
+          ],
+          "description": "Arguments passed to the ocean executable to start the language server."
+        },
+        "ocean.lsp.oceanSrc": {
+          "type": "string",
+          "default": "",
+          "description": "Optional OCEAN_SRC path pointing to the Ocean standard library source tree (useful for development compiler checkouts)."
+        },
+        "ocean.lsp.env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Additional environment variables passed to the Ocean language server process."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --minify",
+    "watch": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --watch"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
   }
 }

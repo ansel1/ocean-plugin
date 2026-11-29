@@ -1,0 +1,9 @@
+{
+  "clients": {
+    "ocean": {
+      "enabled": true,
+      "command": ["ocean", "check", "--lsp"],
+      "selector": "source.ocean"
+    }
+  }
+}

@@ -3,6 +3,10 @@
 
 (identifier) @variable
 (keyword) @keyword
+"package" @keyword
+"import" @keyword.import
+"as" @keyword
+"asm" @keyword
 (boolean) @boolean
 (null) @constant.builtin
 (number) @number
@@ -10,14 +14,19 @@
 (raw_string) @string
 (character) @character
 (escape_sequence) @string.escape
-(comment) @comment
+[(line_comment) (block_comment)] @comment
 (operator) @operator
-(delimiter) @punctuation.delimiter
+(asm_statement "/" @operator)
+[(delimiter) ";" "," "."] @punctuation.delimiter
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 
 ; Capitalized names are types, unless a later rule finds a call or declaration.
 ((identifier) @type
  (#match? @type "^[A-Z]"))
+
+; Single capital letters are conventionally type parameters.
+((identifier) @concept
+ (#match? @concept "^[A-Z]$"))
 
 ; Lowercase names after a dot are fields. Capitalized ones, such as
 ; Enum.Variant or pkg.Type, stay types.
@@ -26,12 +35,23 @@
 
 ((identifier) @type.builtin
  (#match? @type.builtin "^(int|uint|float|bool|string|i8|i16|i32|i64|u8|u16|u32|u64|f32|f64|varint|varuint|array|buffer|map|void)$"))
-(keyword ["any" "mixed"]) @type.builtin
-(keyword "import") @keyword.import
+(keyword ["any" "mixed" "varint" "varuint"]) @type.builtin
 (keyword "func") @keyword.function
 
-; Declarations.
-(_ (keyword "package") . (identifier) @namespace)
+; Contextual 'forward' keyword before 'panic'.
+(_ (identifier) @keyword . (keyword "panic")
+ (#eq? @keyword "forward"))
+
+; Labels on break, continue, and goto.
+(_ (keyword ["break" "continue" "goto"]) . (identifier) @label)
+
+; Declarations, package clauses, imports, and inline assembly headers.
+(package_clause name: (identifier) @namespace)
+((import_spec alias: (identifier) @namespace)
+ (#not-eq? @namespace "_"))
+(asm_statement arch: (identifier) @namespace)
+(asm_statement platform: (identifier) @namespace)
+(asm_body) @embedded
 (_ (keyword ["struct" "enum" "type"]) . (identifier) @type.definition)
 (_ (keyword "interface") . (identifier) @type.interface)
 
@@ -47,7 +67,7 @@
 (_ (delimiter ".") . (identifier) @function.method.call . (parenthesized))
 
 ((identifier) @function.builtin
- (#match? @function.builtin "^(len|sizeof|typeof|zero|make|new|free|delete|recover)$"))
+ (#match? @function.builtin "^(len|sizeof|zero|make|new|free|delete|recover)$"))
 
 ; Function and method declarations.
 (_ (keyword "func") . (identifier) @function)
@@ -62,4 +82,4 @@
 
 ; Standard-library package qualifiers, such as io in io.Println.
 (_ (identifier) @namespace . (delimiter ".")
- (#match? @namespace "^(io|os|exec|json|http|term|tui|math|mem|time|threads|sync|reflect|testing)$"))
+ (#match? @namespace "^(encoding|exec|http|io|json|math|mem|net|os|path|reflect|signal|sort|strconv|strings|sync|term|testing|threads|time|tui|unicode|utf8)$"))

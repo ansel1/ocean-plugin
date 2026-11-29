@@ -1,0 +1,10 @@
+{
+  "name": "opencode-ocean",
+  "version": "0.1.0",
+  "description": "Ocean Programming Language plugin for OpenCode: Ocean LSP (ocean check --lsp), themes, and grammar.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  }
+}

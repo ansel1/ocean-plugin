@@ -1,0 +1,14 @@
+<idea-plugin>
+  <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+    <server
+        id="oceanLsp"
+        name="Ocean LSP"
+        factoryClass="dev.oceanlang.plugin.OceanLsp4ijServerFactory">
+      <description><![CDATA[Ocean language server (ocean check --lsp).]]></description>
+    </server>
+    <fileNamePatternMapping
+        patterns="*.oc"
+        serverId="oceanLsp"
+        languageId="ocean" />
+  </extensions>
+</idea-plugin>

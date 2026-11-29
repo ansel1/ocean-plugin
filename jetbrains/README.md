@@ -1,27 +1,38 @@
-# Ocean Lang Theme for JetBrains IDEs
+# Ocean for JetBrains IDEs
 
-Dark and light UI themes and editor color schemes (**Ocean Dark**, **Ocean Abyss**, and **Ocean Light**) for all JetBrains IDEs (GoLand, IntelliJ IDEA, PyCharm, WebStorm, RustRover, CLion, Rider, DataGrip, etc.).
+Full plugin for the [Ocean Programming Language](https://ocean-lang.dev) across all JetBrains IDEs (GoLand, IntelliJ IDEA, PyCharm, WebStorm, RustRover, CLion, Rider, DataGrip, etc.), providing:
 
-Built on the modern JetBrains **Islands** UI (`Islands Dark` / `Islands Light`) with full editor syntax highlighting, Go-specific token mappings, diffs, diagnostics, and terminal ANSI colors.
+- **Ocean language support** for `.oc` files: native lexer/syntax highlighter (supporting nested `/* */` comments, multiline raw strings, all Ocean keywords/builtins), line/block commenting, and brace matching
+- **Ocean LSP integration** (`ocean check --lsp`): uses JetBrains' native LSP API (`com.intellij.modules.lsp`) when available and falls back to [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) (`com.redhat.devtools.lsp4ij`) on Community / older editions
+- **UI themes & color schemes**: **Ocean Dark**, **Ocean Abyss**, and **Ocean Light**
 
 ## Build
 
+### Full plugin (syntax highlighting + LSP + themes)
+
+Requires **JDK 21** and **Gradle** (or a Gradle wrapper):
+
 ```bash
+cd jetbrains
 ./build.sh
+# or: gradle buildPlugin
 ```
 
-This creates `ocean-lang-theme.jar` (pure resource plugin — no Gradle or JDK build required).
+This creates the installable plugin archive under `jetbrains/build/distributions/ocean-jetbrains-2.0.0.zip`.
+
+### Theme-only JAR (no JDK or Gradle required)
+
+If you only want the **Ocean Dark**, **Ocean Abyss**, and **Ocean Light** themes without language/LSP support:
+
+```bash
+./jetbrains/build.sh --theme-only
+```
+
+This creates `jetbrains/ocean-lang-theme-only.jar`.
 
 ## Install
 
-### Option 1: Install Plugin from Disk (any JetBrains IDE)
 1. Open **Settings → Plugins → ⚙️ → Install Plugin from Disk...**
-2. Select `jetbrains/ocean-lang-theme.jar` and restart the IDE.
-3. Open **Settings → Appearance & Behavior → Appearance → Theme** and choose **Ocean Dark** or **Ocean Light** (supports **Sync with OS** too).
-
-### Option 2: Direct install into a JetBrains plugins directory (macOS)
-```bash
-mkdir -p "$HOME/Library/Application Support/JetBrains/GoLand2026.3/plugins/ocean-lang-theme/lib"
-./build.sh "$HOME/Library/Application Support/JetBrains/GoLand2026.3/plugins/ocean-lang-theme/lib/ocean-lang-theme.jar"
-```
-Then restart GoLand and select **Ocean Dark** or **Ocean Light** under **Settings → Appearance & Behavior → Appearance → Theme**.
+2. Select `jetbrains/build/distributions/ocean-jetbrains-2.0.0.zip` (or `ocean-lang-theme-only.jar` for themes only) and restart the IDE.
+3. Open **Settings → Appearance & Behavior → Appearance → Theme** and pick **Ocean Dark**, **Ocean Abyss**, or **Ocean Light**.
+4. Configure the Ocean binary path, arguments (`check --lsp`), or optional `OCEAN_SRC` under **Settings → Languages & Frameworks → Ocean**.

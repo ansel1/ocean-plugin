@@ -1,0 +1,50 @@
+<idea-plugin>
+  <id>dev.ocean-lang.theme</id>
+  <name>Ocean</name>
+  <version>2.0.0</version>
+  <vendor url="https://ocean-lang.dev">Ocean Lang Theme</vendor>
+  <category>Languages</category>
+  <description><![CDATA[
+    Ocean Programming Language support and UI themes for JetBrains IDEs.
+    Provides:
+    <ul>
+      <li><b>Ocean Language Support</b>: syntax highlighting, nested block comments, brace matching, and LSP integration via <code>ocean check --lsp</code></li>
+      <li><b>Ocean Dark</b>: deep ocean navy surfaces with muted Darcula-inspired blues</li>
+      <li><b>Ocean Abyss</b>: high-contrast dark variant tuned for bright lighting</li>
+      <li><b>Ocean Light</b>: cool blue-tinted paper surfaces with crisp IntelliJ-inspired syntax colors</li>
+    </ul>
+  ]]></description>
+  <idea-version since-build="242" />
+  <depends>com.intellij.modules.platform</depends>
+  <depends optional="true" config-file="ocean-lsp.xml">com.intellij.modules.lsp</depends>
+  <depends optional="true" config-file="ocean-lsp4ij.xml">com.redhat.devtools.lsp4ij</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="ocean-lang-dark" path="/themes/ocean-dark.theme.json" />
+    <themeProvider id="ocean-lang-abyss" path="/themes/ocean-abyss.theme.json" />
+    <themeProvider id="ocean-lang-light" path="/themes/ocean-light.theme.json" />
+
+    <fileType
+        name="Ocean"
+        implementationClass="dev.oceanlang.plugin.OceanFileType"
+        fieldName="INSTANCE"
+        language="Ocean"
+        extensions="oc" />
+    <lang.syntaxHighlighterFactory
+        language="Ocean"
+        implementationClass="dev.oceanlang.plugin.OceanSyntaxHighlighterFactory" />
+    <lang.commenter
+        language="Ocean"
+        implementationClass="dev.oceanlang.plugin.OceanCommenter" />
+    <lang.braceMatcher
+        language="Ocean"
+        implementationClass="dev.oceanlang.plugin.OceanBraceMatcher" />
+
+    <applicationService serviceImplementation="dev.oceanlang.plugin.OceanSettings" />
+    <applicationConfigurable
+        parentId="language"
+        instance="dev.oceanlang.plugin.OceanSettingsConfigurable"
+        id="dev.oceanlang.plugin.settings"
+        displayName="Ocean" />
+  </extensions>
+</idea-plugin>
