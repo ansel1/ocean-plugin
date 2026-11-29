@@ -1,6 +1,7 @@
-# Ocean Lang Theme
+# Ocean Plugin
 
-Dark and light themes based on the [Ocean Programming Language](https://ocean-lang.dev) Helix themes from [`ocean-foundation/ocean-c`](https://github.com/ocean-foundation/ocean-c/tree/main/editors/helix/themes), converted for Zed, Rex (Ghostty), T3 Code, TextMate (`.tmTheme`), VS Code, JetBrains IDEs, OpenCode, Claude Code, Claude Desktop, and Pi.
+Plugins for a variety of major editors. As well as a grammar and language server, the extensions also include themes:
+Dark and light themes based on the [Ocean Programming Language](https://ocean-lang.dev) (ocean-dark, ocean-abyss, ocean-light).
 
 This repo is based off of Russ Egan's work in [ansel1/ocean-lang-theme](https://github.com/ansel1/ocean-lang-theme)
 
