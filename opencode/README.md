@@ -4,7 +4,7 @@ Plugin, themes, and grammar for the [Ocean Programming Language](https://ocean-l
 
 - **Ocean LSP integration** (`ocean check --lsp`) via `index.js` (`config` hook) and declarative `opencode.json`
 - **Themes**: `themes/ocean.json` and `themes/ocean-abyss.json` (each supporting both dark and light modes)
-- **TextMate grammar**: `syntaxes/ocean.tmLanguage.json` (bundled reference grammar; OpenCode currently uses internal built-in Tree-sitter parsers rather than loading external grammars dynamically — see [`ocean-foundation/tree-sitter-ocean`](https://github.com/ocean-foundation/tree-sitter-ocean) for the Tree-sitter grammar)
+- **TextMate grammar**: [`../textmate/ocean.tmLanguage.json`](../textmate/ocean.tmLanguage.json), the repository's single authoritative grammar (reference only; OpenCode currently uses internal built-in Tree-sitter parsers rather than loading external grammars dynamically — see [`ocean-foundation/tree-sitter-ocean`](https://github.com/ocean-foundation/tree-sitter-ocean) for the Tree-sitter grammar)
 
 ## Installation
 

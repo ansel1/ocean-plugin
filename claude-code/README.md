@@ -4,7 +4,7 @@ Plugin and theme bundle for the [Ocean Programming Language](https://ocean-lang.
 
 - **Ocean LSP integration** (`ocean check --lsp`) for `.oc` files via `.lsp.json`
 - **Themes**: `themes/ocean-dark.json`, `themes/ocean-abyss.json`, and `themes/ocean-light.json`
-- **TextMate grammar**: `syntaxes/ocean.tmLanguage.json` (bundled reference grammar; Claude Code's built-in CLI markdown renderer does not currently load external TextMate grammars directly)
+- **TextMate grammar**: [`../textmate/ocean.tmLanguage.json`](../textmate/ocean.tmLanguage.json), the repository's single authoritative grammar (reference only; Claude Code's built-in CLI markdown renderer does not currently load external TextMate grammars directly)
 
 ## Installation
 

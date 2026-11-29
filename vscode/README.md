@@ -2,7 +2,7 @@
 
 Full language extension and themes for the [Ocean Programming Language](https://ocean-lang.dev), providing:
 
-- **Syntax highlighting & language configuration** for `.oc` files (`syntaxes/ocean.tmLanguage.json`) and `ocean.mod` files (`syntaxes/ocean-mod.tmLanguage.json`)
+- **Syntax highlighting & language configuration** for `.oc` files (`syntaxes/ocean.tmLanguage.json`, generated from [`../textmate/ocean.tmLanguage.json`](../textmate/ocean.tmLanguage.json) by `textmate/sync-grammar.py`; edit the `textmate/` copy) and `ocean.mod` files (`syntaxes/ocean-mod.tmLanguage.json`)
 - **Language server support** via `ocean check --lsp` (diagnostics, hover, definitions, declarations, type definitions, references, rename, and `.` completion)
 - **Color themes**: **Ocean Dark**, **Ocean Abyss**, and **Ocean Light**
 

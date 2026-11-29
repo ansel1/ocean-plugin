@@ -26,6 +26,10 @@
 		</dict>
 		<dict>
 			<key>include</key>
+			<string>#externs</string>
+		</dict>
+		<dict>
+			<key>include</key>
 			<string>#declarations</string>
 		</dict>
 		<dict>
@@ -347,6 +351,101 @@
 				<dict>
 					<key>include</key>
 					<string>#numbers</string>
+				</dict>
+			</array>
+		</dict>
+		<key>externs</key>
+		<dict>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>comment</key>
+					<string>extern func name(...): an Ocean function exported under its exact C symbol name</string>
+					<key>match</key>
+					<string>\b(extern)\s+(func)\s+([A-Za-z_][A-Za-z0-9_]*)(?=\s*[&lt;(])</string>
+					<key>captures</key>
+					<dict>
+						<key>1</key>
+						<dict>
+							<key>name</key>
+							<string>keyword.other.extern.ocean</string>
+						</dict>
+						<key>2</key>
+						<dict>
+							<key>name</key>
+							<string>keyword.declaration.function.ocean</string>
+						</dict>
+						<key>3</key>
+						<dict>
+							<key>name</key>
+							<string>entity.name.function.ocean</string>
+						</dict>
+					</dict>
+				</dict>
+				<dict>
+					<key>comment</key>
+					<string>C extern declarations: extern i32 puts(...), extern *void malloc(...), extern buffer&lt;i8&gt; getenv(...)</string>
+					<key>match</key>
+					<string>\b(extern)\s+(?!func\b)((?:\*\s*)*[A-Za-z_][A-Za-z0-9_]*(?:\s*&lt;[^&lt;&gt;()\n]*&gt;)?)\s+([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()</string>
+					<key>captures</key>
+					<dict>
+						<key>1</key>
+						<dict>
+							<key>name</key>
+							<string>keyword.other.extern.ocean</string>
+						</dict>
+						<key>2</key>
+						<dict>
+							<key>patterns</key>
+							<array>
+								<dict>
+									<key>include</key>
+									<string>#types-and-builtins</string>
+								</dict>
+								<dict>
+									<key>include</key>
+									<string>#type-names</string>
+								</dict>
+								<dict>
+									<key>include</key>
+									<string>#operators</string>
+								</dict>
+								<dict>
+									<key>include</key>
+									<string>#punctuation</string>
+								</dict>
+							</array>
+						</dict>
+						<key>3</key>
+						<dict>
+							<key>name</key>
+							<string>entity.name.function.ocean</string>
+						</dict>
+					</dict>
+				</dict>
+				<dict>
+					<key>comment</key>
+					<string>extern.name(...) calls a C-convention function: an extern declaration or an extern func</string>
+					<key>match</key>
+					<string>\b(extern)\s*(\.)\s*([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()</string>
+					<key>captures</key>
+					<dict>
+						<key>1</key>
+						<dict>
+							<key>name</key>
+							<string>keyword.other.extern.ocean</string>
+						</dict>
+						<key>2</key>
+						<dict>
+							<key>name</key>
+							<string>punctuation.accessor.ocean</string>
+						</dict>
+						<key>3</key>
+						<dict>
+							<key>name</key>
+							<string>variable.function.ocean</string>
+						</dict>
+					</dict>
 				</dict>
 			</array>
 		</dict>
@@ -754,28 +853,6 @@
 		<dict>
 			<key>patterns</key>
 			<array>
-				<dict>
-					<key>match</key>
-					<string>\b(extern)\s*(\.)\s*([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()</string>
-					<key>captures</key>
-					<dict>
-						<key>1</key>
-						<dict>
-							<key>name</key>
-							<string>keyword.other.extern.ocean</string>
-						</dict>
-						<key>2</key>
-						<dict>
-							<key>name</key>
-							<string>punctuation.accessor.ocean</string>
-						</dict>
-						<key>3</key>
-						<dict>
-							<key>name</key>
-							<string>variable.function.ocean</string>
-						</dict>
-					</dict>
-				</dict>
 				<dict>
 					<key>match</key>
 					<string>\b([A-Z][A-Za-z0-9_]*)\s*(\.)\s*([A-Z][A-Za-z0-9_]*)\b</string>

@@ -2,6 +2,20 @@
 
 Provides the complete Ocean TextMate bundle (`Ocean.tmbundle`), standalone `.tmLanguage` grammar, `.tmTheme` color themes, and Sublime Text LSP configuration (`ocean check --lsp`).
 
+## The authoritative grammar
+
+`ocean.tmLanguage.json` is the single source of the Ocean TextMate grammar for every plugin in this repository. Edit only that file, then regenerate the derived copies:
+
+```bash
+python3 textmate/sync-grammar.py          # writes the copies below
+python3 textmate/sync-grammar.py --check  # exits 1 if any copy is stale (for CI)
+```
+
+Derived copies (do not edit by hand):
+
+- `Ocean.tmLanguage` and `Ocean.tmbundle/Syntaxes/Ocean.tmLanguage`: plist form for TextMate, Sublime Text, `bat`, and `git-delta`
+- `../vscode/syntaxes/ocean.tmLanguage.json`: VS Code loads grammars from inside the extension directory, so it keeps a generated copy
+
 ## TextMate 2
 
 1. Double-click `Ocean.tmbundle` (or copy/symlink it into `~/Library/Application Support/TextMate/Bundles/Ocean.tmbundle`).

@@ -7,6 +7,7 @@
     { "include": "#comments" },
     { "include": "#strings" },
     { "include": "#asm-block" },
+    { "include": "#externs" },
     { "include": "#declarations" },
     { "include": "#labels" },
     { "include": "#numbers" },
@@ -140,6 +141,37 @@
         { "include": "#comments" },
         { "include": "#strings" },
         { "include": "#numbers" }
+      ]
+    },
+    "externs": {
+      "patterns": [
+        {
+          "comment": "extern func name(...): an Ocean function exported under its exact C symbol name",
+          "match": "\\b(extern)\\s+(func)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*[<(])",
+          "captures": {
+            "1": { "name": "keyword.other.extern.ocean" },
+            "2": { "name": "keyword.declaration.function.ocean" },
+            "3": { "name": "entity.name.function.ocean" }
+          }
+        },
+        {
+          "comment": "C extern declarations: extern i32 puts(...), extern *void malloc(...), extern buffer<i8> getenv(...)",
+          "match": "\\b(extern)\\s+(?!func\\b)((?:\\*\\s*)*[A-Za-z_][A-Za-z0-9_]*(?:\\s*<[^<>()\\n]*>)?)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "keyword.other.extern.ocean" },
+            "2": { "patterns": [{ "include": "#types-and-builtins" }, { "include": "#type-names" }, { "include": "#operators" }, { "include": "#punctuation" }] },
+            "3": { "name": "entity.name.function.ocean" }
+          }
+        },
+        {
+          "comment": "extern.name(...) calls a C-convention function: an extern declaration or an extern func",
+          "match": "\\b(extern)\\s*(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "keyword.other.extern.ocean" },
+            "2": { "name": "punctuation.accessor.ocean" },
+            "3": { "name": "variable.function.ocean" }
+          }
+        }
       ]
     },
     "declarations": {
@@ -338,14 +370,6 @@
     },
     "member-and-calls": {
       "patterns": [
-        {
-          "match": "\\b(extern)\\s*(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
-          "captures": {
-            "1": { "name": "keyword.other.extern.ocean" },
-            "2": { "name": "punctuation.accessor.ocean" },
-            "3": { "name": "variable.function.ocean" }
-          }
-        },
         {
           "match": "\\b([A-Z][A-Za-z0-9_]*)\\s*(\\.)\\s*([A-Z][A-Za-z0-9_]*)\\b",
           "captures": {

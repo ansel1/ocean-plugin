@@ -6,7 +6,7 @@ Full [Pi](https://pi.dev) package for the [Ocean Programming Language](https://o
 - **Ocean LSP extension** (`extensions/ocean.js`, powered by `lib/lsp-client.js` running `ocean check --lsp`):
   - `ocean_lsp` agent tool (`diagnostics`, `hover`, `definition`, `references`, `completion`)
   - `/ocean-lsp` command (`status`, `restart`, `check <file>`)
-- **Syntax highlighting grammar**: `lib/ocean-hljs.js` (`highlight.js` language registration for `ocean` / `oc`) and `syntaxes/ocean.tmLanguage.json`
+- **Syntax highlighting grammar**: `lib/ocean-hljs.js` (`highlight.js` language registration for `ocean` / `oc`); the TextMate grammar is [`../textmate/ocean.tmLanguage.json`](../textmate/ocean.tmLanguage.json), the repository's single authoritative grammar
 
 ## Installation
 

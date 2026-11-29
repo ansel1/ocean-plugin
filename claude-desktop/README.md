@@ -4,7 +4,7 @@ A Claude Code / Claude Desktop plugin that provides:
 
 - **Full UI surface palettes**, frosted-glass tints, animated SVG backdrops, and color schemes (**Ocean Dark**, **Ocean Abyss**, and **Ocean Light**) via `makeColors` in Claude Desktop's **Code** tab
 - **Ocean LSP integration** (`ocean check --lsp`) for `.oc` files via `.lsp.json`
-- **TextMate grammar** (`syntaxes/ocean.tmLanguage.json`)
+- **TextMate grammar**: [`../textmate/ocean.tmLanguage.json`](../textmate/ocean.tmLanguage.json), the repository's single authoritative grammar
 
 ## Installation
 

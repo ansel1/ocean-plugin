@@ -4,7 +4,7 @@ Plugin and Desktop theme package for the [Ocean Programming Language](https://oc
 
 - **Desktop GUI themes**: `gui.cjs` (`./gui-experimental` export) registering `ocean` and `ocean-abyss` (`ocean.json`, `ocean-abyss.json`) using the `https://opencode.ai/desktop-theme.json` schema
 - **Ocean LSP integration** (`ocean check --lsp`): `index.js` registers `lsp.ocean` for `.oc` files via the OpenCode plugin `config` hook
-- **TextMate grammar**: `syntaxes/ocean.tmLanguage.json`
+- **TextMate grammar**: [`../textmate/ocean.tmLanguage.json`](../textmate/ocean.tmLanguage.json), the repository's single authoritative grammar
 
 ## Installation
 
