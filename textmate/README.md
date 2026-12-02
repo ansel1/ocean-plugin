@@ -1,6 +1,6 @@
 # Ocean for TextMate, Sublime Text, `bat`, `git-delta`, and Codex CLI
 
-Provides the complete Ocean TextMate bundle (`Ocean.tmbundle`), standalone `.tmLanguage` grammar, `.tmTheme` color themes, and Sublime Text LSP configuration (`ocean check --lsp`).
+Provides the complete Ocean TextMate bundle (`Ocean.tmbundle`), standalone `.tmLanguage` and `.sublime-syntax` grammars, `.tmTheme` color themes, and Sublime Text LSP configuration (`ocean check --lsp`).
 
 ## The authoritative grammar
 
@@ -13,7 +13,8 @@ python3 textmate/sync-grammar.py --check  # exits 1 if any copy is stale (for CI
 
 Derived copies (do not edit by hand):
 
-- `Ocean.tmLanguage` and `Ocean.tmbundle/Syntaxes/Ocean.tmLanguage`: plist form for TextMate, Sublime Text, `bat`, and `git-delta`
+- `Ocean.tmLanguage` and `Ocean.tmbundle/Syntaxes/Ocean.tmLanguage`: plist form for TextMate and Sublime Text
+- `Ocean.sublime-syntax`: Sublime Syntax YAML form for `bat`, `git-delta`, and Sublime Text
 - `../vscode/syntaxes/ocean.tmLanguage.json`: VS Code loads grammars from inside the extension directory, so it keeps a generated copy
 
 ## TextMate 2
@@ -41,11 +42,11 @@ Derived copies (do not edit by hand):
 
 ## `bat` and `git-delta`
 
-Copy both the grammar and the themes into `bat`'s config directory and rebuild the cache:
+Copy both the Sublime syntax grammar and the themes into `bat`'s config directory and rebuild the cache:
 
 ```bash
 mkdir -p "$(bat --config-dir)/syntaxes" "$(bat --config-dir)/themes"
-cp textmate/Ocean.tmLanguage "$(bat --config-dir)/syntaxes/"
+cp textmate/Ocean.sublime-syntax "$(bat --config-dir)/syntaxes/"
 cp textmate/ocean-*.tmTheme "$(bat --config-dir)/themes/"
 bat cache --build
 ```

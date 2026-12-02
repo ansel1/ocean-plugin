@@ -1,0 +1,294 @@
+%YAML 1.2
+---
+# Generated from textmate/ocean.tmLanguage.json by textmate/sync-grammar.py — do not edit by hand.
+name: Ocean
+file_extensions:
+  - oc
+scope: source.ocean
+
+contexts:
+  main:
+    - include: comments
+    - include: strings
+    - include: asm-block
+    - include: externs
+    - include: declarations
+    - include: labels
+    - include: numbers
+    - include: keywords
+    - include: constants
+    - include: types-and-builtins
+    - include: member-and-calls
+    - include: type-names
+    - include: operators
+    - include: punctuation
+
+  comments:
+    - match: '(//).*$'
+      scope: comment.line.double-slash.ocean
+      captures:
+        1: punctuation.definition.comment.ocean
+    - include: block-comment
+
+  block-comment:
+    - match: '/\*'
+      scope: punctuation.definition.comment.begin.ocean
+      push:
+        - meta_scope: comment.block.ocean
+        - match: '\*/'
+          scope: punctuation.definition.comment.end.ocean
+          pop: true
+        - include: block-comment
+
+  strings:
+    - match: '"'
+      scope: punctuation.definition.string.begin.ocean
+      push:
+        - meta_scope: string.quoted.double.ocean
+        - match: '"'
+          scope: punctuation.definition.string.end.ocean
+          pop: true
+        - include: string-escape
+        - include: string-placeholder
+    - match: '`'
+      scope: punctuation.definition.string.begin.ocean
+      push:
+        - meta_scope: string.quoted.raw.ocean
+        - match: '`'
+          scope: punctuation.definition.string.end.ocean
+          pop: true
+    - match: ''''
+      scope: punctuation.definition.string.begin.ocean
+      push:
+        - meta_scope: constant.character.ocean
+        - match: '''|$'
+          scope: punctuation.definition.string.end.ocean
+          pop: true
+        - include: string-escape
+
+  string-escape:
+    - match: '\\(?:[abefnrtv\\''"?]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[0-7]{1,3}|\r?\n)'
+      scope: constant.character.escape.ocean
+    - match: '\\.'
+      scope: invalid.illegal.unknown-escape.ocean
+
+  string-placeholder:
+    - match: '\{\}'
+      scope: punctuation.section.embedded.ocean
+
+  asm-block:
+    - match: '\b(asm)\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s*(/)\s*([A-Za-z_][A-Za-z0-9_]*))?\s*(\{)'
+      captures:
+        1: keyword.other.asm.ocean
+        2: entity.name.namespace.ocean
+        3: keyword.operator.ocean
+        4: entity.name.namespace.ocean
+        5: punctuation.section.block.begin.ocean
+      push:
+        - meta_content_scope: meta.embedded.block.asm.ocean
+        - match: '\}'
+          scope: punctuation.section.block.end.ocean
+          pop: true
+        - include: asm-inner-brace
+        - include: comments
+        - include: strings
+        - include: numbers
+
+  asm-inner-brace:
+    - match: '\{'
+      scope: punctuation.section.block.begin.ocean
+      push:
+        - match: '\}'
+          scope: punctuation.section.block.end.ocean
+          pop: true
+        - include: asm-inner-brace
+        - include: comments
+        - include: strings
+        - include: numbers
+
+  externs:
+    - match: '\b(extern)\s+(func)\s+([A-Za-z_][A-Za-z0-9_]*)(?=\s*[<(])'
+      captures:
+        1: keyword.other.extern.ocean
+        2: keyword.declaration.function.ocean
+        3: entity.name.function.ocean
+    - match: '\b(extern)\s+(?!func\b)(?=((?:\*\s*)*[A-Za-z_][A-Za-z0-9_]*(?:\s*<[^<>()\n]*>)?)\s+([A-Za-z_][A-Za-z0-9_]*)(?=\s*\())'
+      captures:
+        1: keyword.other.extern.ocean
+      push:
+        - match: '([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()'
+          scope: entity.name.function.ocean
+          pop: true
+        - include: types-and-builtins
+        - include: type-names
+        - include: operators
+        - include: punctuation
+        - match: '(?=\n|$)'
+          pop: true
+    - match: '\b(extern)\s*(\.)\s*([A-Za-z_][A-Za-z0-9_]*)(?=\s*\()'
+      captures:
+        1: keyword.other.extern.ocean
+        2: punctuation.accessor.ocean
+        3: variable.function.ocean
+
+  declarations:
+    - match: '\b(package)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: keyword.other.package.ocean
+        2: entity.name.namespace.ocean
+    - match: '\b(import)\s*(\()'
+      captures:
+        1: keyword.control.import.ocean
+        2: punctuation.section.parens.begin.ocean
+      push:
+        - match: '\)'
+          scope: punctuation.section.parens.end.ocean
+          pop: true
+        - include: comments
+        - match: '\b(as)\s+([A-Za-z_][A-Za-z0-9_]*|\.)'
+          captures:
+            1: keyword.other.as.ocean
+            2: entity.name.namespace.ocean
+        - match: '([A-Za-z_][A-Za-z0-9_]*|\.)(?=\s*")'
+          captures:
+            1: entity.name.namespace.ocean
+        - include: strings
+        - include: punctuation
+    - match: '\b(import)\s+(?:([A-Za-z_][A-Za-z0-9_]*)|(\.))(?=\s*")'
+      captures:
+        1: keyword.control.import.ocean
+        2: entity.name.namespace.ocean
+        3: punctuation.accessor.ocean
+    - match: '\b(as)\s+([A-Za-z_][A-Za-z0-9_]*|\.)'
+      captures:
+        1: keyword.other.as.ocean
+        2: entity.name.namespace.ocean
+    - match: '\b(struct)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: keyword.declaration.struct.ocean
+        2: entity.name.struct.ocean
+    - match: '\b(enum)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: keyword.declaration.enum.ocean
+        2: entity.name.enum.ocean
+    - match: '\b(interface)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: keyword.declaration.interface.ocean
+        2: entity.name.interface.ocean
+    - match: '\b(type)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: keyword.declaration.type.ocean
+        2: entity.name.type.ocean
+    - match: '\b(func)\s*(?=\([^()\n]*\)\s*[A-Za-z_][A-Za-z0-9_]*\s*[<(])'
+      captures:
+        1: keyword.declaration.function.ocean
+      push:
+        - match: '(\))\s*([A-Za-z_][A-Za-z0-9_]*)(?=\s*[<(])'
+          captures:
+            1: punctuation.section.parens.end.ocean
+            2: entity.name.function.ocean
+          pop: true
+        - include: main
+    - match: '\b(func)\s+([A-Za-z_][A-Za-z0-9_]*)(?=\s*[<(])'
+      captures:
+        1: keyword.declaration.function.ocean
+        2: entity.name.function.ocean
+
+  labels:
+    - match: '\b(break|continue|goto)\s+([A-Za-z_][A-Za-z0-9_]*)\b'
+      captures:
+        1: keyword.control.ocean
+        2: entity.name.label.ocean
+    - match: '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(:)(?=\s*(?:for\b|\{))'
+      captures:
+        1: entity.name.label.ocean
+        2: punctuation.separator.colon.ocean
+
+  numbers:
+    - match: '\b0[xX][0-9a-fA-F]+(?:\.[0-9a-fA-F]+)?(?![A-Za-z0-9_])'
+      scope: constant.numeric.hex.ocean
+    - match: '\b0[bB][01]+(?:\.[01]+)?(?![A-Za-z0-9_])'
+      scope: constant.numeric.binary.ocean
+    - match: '\b0[oO][0-7]+(?:\.[0-7]+)?(?![A-Za-z0-9_])'
+      scope: constant.numeric.octal.ocean
+    - match: '\b[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?![A-Za-z0-9_])'
+      scope: constant.numeric.decimal.ocean
+
+  keywords:
+    - match: '\bforward(?=\s+panic\b)'
+      scope: keyword.control.ocean
+    - match: '\bimport\b'
+      scope: keyword.control.import.ocean
+    - match: '\b(?:if|else|for|range|switch|match|case|default|break|continue|fallthrough|goto|return|defer|panic)\b'
+      scope: keyword.control.ocean
+    - match: '\bfunc\b'
+      scope: keyword.declaration.function.ocean
+    - match: '\b(?:package|struct|enum|interface|type|extern|asm|as)\b'
+      scope: keyword.other.ocean
+
+  constants:
+    - match: '\b(?:true|false)\b'
+      scope: constant.language.boolean.ocean
+    - match: '\bnull\b'
+      scope: constant.language.null.ocean
+
+  types-and-builtins:
+    - match: '\b(?:int|i8|i16|i32|i64|uint|u8|u16|u32|u64|float|f32|f64|bool|string|void|varint|varuint|any|mixed|array|buffer|map)\b'
+      scope: storage.type.primitive.ocean
+    - match: '\b(?:Result|Optional)\b'
+      scope: support.type.ocean
+    - match: '\b(?:len|sizeof|zero|make|new|free|delete|recover)(?=\s*\()'
+      scope: support.function.builtin.ocean
+
+  member-and-calls:
+    - match: '\b([A-Z][A-Za-z0-9_]*)\s*(\.)\s*([A-Z][A-Za-z0-9_]*)\b'
+      captures:
+        1: entity.name.type.ocean
+        2: punctuation.accessor.ocean
+        3: variable.other.enummember.ocean
+    - match: '\b(encoding|exec|http|io|json|math|mem|net|os|path|reflect|signal|sort|strconv|strings|sync|term|testing|threads|time|tui|unicode|utf8)(?=\s*\.)'
+      captures:
+        1: entity.name.namespace.ocean
+    - match: '(\.)\s*([A-Za-z_][A-Za-z0-9_]*)(?=\s*(?:<[^;{}()&|=!+\-/\n]+>)?\s*\()'
+      captures:
+        1: punctuation.accessor.ocean
+        2: variable.function.ocean
+    - match: '(\.)\s*([a-z_][A-Za-z0-9_]*)'
+      captures:
+        1: punctuation.accessor.ocean
+        2: variable.other.member.ocean
+    - match: '\b([a-z_][A-Za-z0-9_]*)(?=\s*(?:<[^;{}()&|=!+\-/\n]+>)?\s*\()'
+      captures:
+        1: variable.function.ocean
+
+  type-names:
+    - match: '\b[A-Z]\b'
+      scope: entity.name.type.parameter.ocean
+    - match: '\b[A-Z][A-Za-z0-9_]*\b'
+      scope: entity.name.type.ocean
+
+  operators:
+    - match: '<<=|>>=|\.\.\.|->|=>|:=|==|!=|<=|>=|&&|\|\||\+\+|--|\+=|-=|\*=|/=|%=|&=|\|=|\^=|<<|>>|[+\-*/%^&|~!<>=?]'
+      scope: keyword.operator.ocean
+
+  punctuation:
+    - match: ';'
+      scope: punctuation.terminator.statement.ocean
+    - match: ','
+      scope: punctuation.separator.comma.ocean
+    - match: '\.'
+      scope: punctuation.accessor.ocean
+    - match: ':'
+      scope: punctuation.separator.colon.ocean
+    - match: '\{'
+      scope: punctuation.section.block.begin.ocean
+    - match: '\}'
+      scope: punctuation.section.block.end.ocean
+    - match: '\('
+      scope: punctuation.section.parens.begin.ocean
+    - match: '\)'
+      scope: punctuation.section.parens.end.ocean
+    - match: '\['
+      scope: punctuation.section.brackets.begin.ocean
+    - match: '\]'
+      scope: punctuation.section.brackets.end.ocean
