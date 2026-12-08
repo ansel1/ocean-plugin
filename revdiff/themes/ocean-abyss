@@ -1,0 +1,28 @@
+# name: ocean-abyss
+# description: Ocean Abyss high-contrast dark palette with deeper navy background
+# author: Ocean Programming Language
+
+chroma-style = catppuccin-macchiato
+color-accent = #8ec4ff
+color-border = #365075
+color-normal = #e6eef8
+color-muted = #8a9db8
+color-selected-fg = #050b16
+color-selected-bg = #8ec4ff
+color-annotation = #f0ac6e
+color-cursor-fg = #8ec4ff
+color-cursor-bg = #0e1b30
+color-add-fg = #9ec788
+color-add-bg = #172823
+color-remove-fg = #f08a82
+color-remove-bg = #2b1922
+color-word-add-bg = #284233
+color-word-remove-bg = #48242c
+color-modify-fg = #f0ac6e
+color-modify-bg = #2b211f
+color-tree-bg = #0e1b30
+color-diff-bg = #050b16
+color-status-fg = #050b16
+color-status-bg = #8ec4ff
+color-search-fg = #050b16
+color-search-bg = #f0ac6e

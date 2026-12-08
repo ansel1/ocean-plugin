@@ -1,0 +1,56 @@
+# Ocean Abyss (High Contrast) for tuicr
+# Derived from helix/themes/ocean-abyss.toml
+# Copy alongside textmate/ocean-abyss.tmTheme into ~/.config/tuicr/themes/
+
+panel_bg = "#050b16"
+bg_highlight = "#24426e"
+fg_primary = "#f5f9ff"
+fg_secondary = "#b8c7dc"
+fg_dim = "#8a9db8"
+
+diff_add = "#9ec788"
+diff_add_bg = "#172823"
+diff_del = "#f08a82"
+diff_del_bg = "#2b1922"
+diff_context = "#e6eef8"
+diff_hunk_header = "#8ec4ff"
+expanded_context_fg = "#8a9db8"
+
+syntax_add_bg = "#172823"
+syntax_del_bg = "#2b1922"
+# Resolved relative to this file; copy textmate/ocean-abyss.tmTheme next to it.
+syntax_theme = "ocean-abyss.tmTheme"
+
+file_added = "#9ec788"
+file_modified = "#f0ac6e"
+file_deleted = "#f08a82"
+file_renamed = "#c8aad9"
+
+reviewed = "#9ec788"
+pending = "#f0ac6e"
+
+comment_note = "#8ec4ff"
+comment_suggestion = "#48dbe0"
+comment_issue = "#f08a82"
+comment_praise = "#9ec788"
+
+border_focused = "#8ec4ff"
+border_unfocused = "#365075"
+status_bar_bg = "#0e1b30"
+cursor_color = "#8ec4ff"
+cursor_line_bg = "#0e1b30"
+selection_marker = "#8ec4ff"
+branch_name = "#c8aad9"
+help_indicator = "#b8c7dc"
+
+message_info_fg = "#050b16"
+message_info_bg = "#8ec4ff"
+message_warning_fg = "#050b16"
+message_warning_bg = "#f0ac6e"
+message_error_fg = "#050b16"
+message_error_bg = "#f08a82"
+update_badge_fg = "#050b16"
+update_badge_bg = "#f0ac6e"
+
+mode_fg = "#050b16"
+mode_bg = "#8ec4ff"

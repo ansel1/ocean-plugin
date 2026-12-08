@@ -1,0 +1,28 @@
+# name: ocean-light
+# description: Ocean Light palette with soft ice-blue background and deep navy accents
+# author: Ocean Programming Language
+
+chroma-style = catppuccin-latte
+color-accent = #245fbb
+color-border = #a9b9cf
+color-normal = #1f2d3d
+color-muted = #788496
+color-selected-fg = #edf3fc
+color-selected-bg = #245fbb
+color-annotation = #9a5b13
+color-cursor-fg = #245fbb
+color-cursor-bg = #e3ebf7
+color-add-fg = #067d17
+color-add-bg = #d3e8dc
+color-remove-fg = #b3261e
+color-remove-bg = #ebd8dc
+color-word-add-bg = #b5d9c3
+color-word-remove-bg = #dfbec5
+color-modify-fg = #9a5b13
+color-modify-bg = #e9dfcc
+color-tree-bg = #e3ebf7
+color-diff-bg = #edf3fc
+color-status-fg = #edf3fc
+color-status-bg = #245fbb
+color-search-fg = #182d4d
+color-search-bg = #c3d6f2

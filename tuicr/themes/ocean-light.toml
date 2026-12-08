@@ -1,0 +1,56 @@
+# Ocean Light for tuicr
+# Derived from helix/themes/ocean-light.toml
+# Copy alongside textmate/ocean-light.tmTheme into ~/.config/tuicr/themes/
+
+panel_bg = "#edf3fc"
+bg_highlight = "#c3d6f2"
+fg_primary = "#182d4d"
+fg_secondary = "#526680"
+fg_dim = "#788496"
+
+diff_add = "#067d17"
+diff_add_bg = "#d3e8dc"
+diff_del = "#b3261e"
+diff_del_bg = "#ebd8dc"
+diff_context = "#1f2d3d"
+diff_hunk_header = "#245fbb"
+expanded_context_fg = "#788496"
+
+syntax_add_bg = "#d3e8dc"
+syntax_del_bg = "#ebd8dc"
+# Resolved relative to this file; copy textmate/ocean-light.tmTheme next to it.
+syntax_theme = "ocean-light.tmTheme"
+
+file_added = "#067d17"
+file_modified = "#9a5b13"
+file_deleted = "#b3261e"
+file_renamed = "#871094"
+
+reviewed = "#067d17"
+pending = "#9a5b13"
+
+comment_note = "#245fbb"
+comment_suggestion = "#00707b"
+comment_issue = "#b3261e"
+comment_praise = "#067d17"
+
+border_focused = "#245fbb"
+border_unfocused = "#a9b9cf"
+status_bar_bg = "#e3ebf7"
+cursor_color = "#245fbb"
+cursor_line_bg = "#e3ebf7"
+selection_marker = "#245fbb"
+branch_name = "#871094"
+help_indicator = "#526680"
+
+message_info_fg = "#edf3fc"
+message_info_bg = "#245fbb"
+message_warning_fg = "#edf3fc"
+message_warning_bg = "#9a5b13"
+message_error_fg = "#edf3fc"
+message_error_bg = "#b3261e"
+update_badge_fg = "#edf3fc"
+update_badge_bg = "#9a5b13"
+
+mode_fg = "#edf3fc"
+mode_bg = "#245fbb"

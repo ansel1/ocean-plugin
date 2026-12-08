@@ -1,0 +1,56 @@
+# Ocean Dark for tuicr
+# Derived from helix/themes/ocean-dark.toml
+# Copy alongside textmate/ocean-dark.tmTheme into ~/.config/tuicr/themes/
+
+panel_bg = "#081120"
+bg_highlight = "#22395c"
+fg_primary = "#e8eff9"
+fg_secondary = "#a0aec2"
+fg_dim = "#6e7885"
+
+diff_add = "#83a271"
+diff_add_bg = "#1a2826"
+diff_del = "#d8736b"
+diff_del_bg = "#2a1c26"
+diff_context = "#c2ccd6"
+diff_hunk_header = "#79b8ff"
+expanded_context_fg = "#6e7885"
+
+syntax_add_bg = "#1a2826"
+syntax_del_bg = "#2a1c26"
+# Resolved relative to this file; copy textmate/ocean-dark.tmTheme next to it.
+syntax_theme = "ocean-dark.tmTheme"
+
+file_added = "#83a271"
+file_modified = "#d58d52"
+file_deleted = "#d8736b"
+file_renamed = "#ab8fba"
+
+reviewed = "#83a271"
+pending = "#d58d52"
+
+comment_note = "#79b8ff"
+comment_suggestion = "#27babf"
+comment_issue = "#d8736b"
+comment_praise = "#83a271"
+
+border_focused = "#79b8ff"
+border_unfocused = "#2b3e59"
+status_bar_bg = "#0d182b"
+cursor_color = "#79b8ff"
+cursor_line_bg = "#0d182b"
+selection_marker = "#79b8ff"
+branch_name = "#ab8fba"
+help_indicator = "#a0aec2"
+
+message_info_fg = "#081120"
+message_info_bg = "#79b8ff"
+message_warning_fg = "#081120"
+message_warning_bg = "#d58d52"
+message_error_fg = "#081120"
+message_error_bg = "#d8736b"
+update_badge_fg = "#081120"
+update_badge_bg = "#d58d52"
+
+mode_fg = "#081120"
+mode_bg = "#79b8ff"

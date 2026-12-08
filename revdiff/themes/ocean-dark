@@ -1,0 +1,28 @@
+# name: ocean-dark
+# description: Ocean Dark palette with deep navy background and muted blues
+# author: Ocean Programming Language
+
+chroma-style = catppuccin-macchiato
+color-accent = #79b8ff
+color-border = #2b3e59
+color-normal = #c2ccd6
+color-muted = #6e7885
+color-selected-fg = #081120
+color-selected-bg = #79b8ff
+color-annotation = #d58d52
+color-cursor-fg = #79b8ff
+color-cursor-bg = #0d182b
+color-add-fg = #83a271
+color-add-bg = #1a2826
+color-remove-fg = #d8736b
+color-remove-bg = #2a1c26
+color-word-add-bg = #2a3f34
+color-word-remove-bg = #44262f
+color-modify-fg = #d58d52
+color-modify-bg = #2a2122
+color-tree-bg = #0d182b
+color-diff-bg = #081120
+color-status-fg = #081120
+color-status-bg = #79b8ff
+color-search-fg = #081120
+color-search-bg = #d58d52
