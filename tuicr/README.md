@@ -30,4 +30,4 @@ Or pass it on the command line / switch live inside `tuicr`:
 tuicr --theme ocean-abyss
 ```
 
-Press `t` (or run `:theme ocean-dark`) inside `tuicr` to switch themes interactively.
+Run `:theme` inside `tuicr` to open the interactive theme picker, or `:theme ocean-dark` to switch directly.

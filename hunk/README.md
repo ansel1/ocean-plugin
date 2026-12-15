@@ -32,6 +32,7 @@ hunk diff --extension hunk/ocean.mjs --theme ocean-abyss
 Append one or more files from `hunk/themes/` to `~/.config/hunk/config.toml` (or a repository's `.hunk/config.toml`) and set the top-level `theme` key at the start of the file:
 
 ```bash
+mkdir -p ~/.config/hunk
 cat hunk/themes/ocean-dark.toml >> ~/.config/hunk/config.toml
 ```
 
